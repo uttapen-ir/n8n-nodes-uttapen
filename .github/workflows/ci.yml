@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+# Cancel in-progress runs for the same branch/PR to avoid wasting CI minutes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Run lint
+        run: 'npm run lint'
+
+      - name: Run build
+        run: 'npm run build'
+
+      - name: Smoke test compiled nodes
+        run: |
+          node -e "
+          const pkg = require('./package.json');
+          for (const file of [...pkg.n8n.nodes, ...pkg.n8n.credentials]) {
+            const mod = require('./' + file);
+            const Cls = Object.values(mod)[0];
+            const instance = new Cls();
+            const name = instance.description ? instance.description.name : instance.name;
+            if (!name) throw new Error('No name exported by ' + file);
+            console.log('ok', file, name);
+          }
+          "
+
+      - name: Upload build
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            dist
+            package-lock.json
+          if-no-files-found: warn

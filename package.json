@@ -1,0 +1,62 @@
+{
+	"name": "n8n-nodes-uttapen",
+	"version": "0.1.0",
+	"description": "n8n community nodes for Uttapen: an OpenAI-compatible gateway to 400+ AI models with one API key",
+	"license": "MIT",
+	"homepage": "https://uttapen.ir/en",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"uttapen",
+		"ai",
+		"llm",
+		"chat-model",
+		"openai-compatible"
+	],
+	"author": {
+		"name": "Uttapen",
+		"email": "dev@uttapen.ir"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/uttapen-ir/n8n-nodes-uttapen.git"
+	},
+	"bugs": {
+		"url": "https://github.com/uttapen-ir/n8n-nodes-uttapen/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"aiNodeSdkVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/UttapenApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Uttapen/Uttapen.node.js",
+			"dist/nodes/UttapenChatModel/UttapenChatModel.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"@n8n/ai-node-sdk": "*",
+		"n8n-workflow": "*"
+	}
+}
