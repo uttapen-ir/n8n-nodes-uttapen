@@ -27,6 +27,7 @@ export class UttapenChatModel implements INodeType {
 		icon: { light: 'file:../../icons/uttapen.svg', dark: 'file:../../icons/uttapen.dark.svg' },
 		group: ['transform'],
 		version: [1],
+		subtitle: '={{$parameter["model"].value}}',
 		description: 'Use 400+ AI models through Uttapen with AI Agents and chains',
 		defaults: {
 			name: 'Uttapen Chat Model',
@@ -74,19 +75,19 @@ export class UttapenChatModel implements INodeType {
 						type: 'number',
 					},
 					{
-						displayName: 'Maximum Number of Tokens',
-						name: 'maxTokens',
-						default: 1024,
-						typeOptions: { minValue: 1 },
-						description: 'The maximum number of tokens to generate in the completion',
-						type: 'number',
-					},
-					{
 						displayName: 'Max Retries',
 						name: 'maxRetries',
 						default: 2,
 						typeOptions: { minValue: 0 },
 						description: 'Maximum number of retries to attempt',
+						type: 'number',
+					},
+					{
+						displayName: 'Maximum Number of Tokens',
+						name: 'maxTokens',
+						default: 1024,
+						typeOptions: { minValue: 1 },
+						description: 'The maximum number of tokens to generate in the completion',
 						type: 'number',
 					},
 					{

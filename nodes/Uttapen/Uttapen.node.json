@@ -2,7 +2,16 @@
 	"node": "n8n-nodes-uttapen.uttapen",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["AI"],
+	"categories": [
+		"AI"
+	],
+	"subcategories": {
+		"AI": [
+			"Agents",
+			"Miscellaneous",
+			"Root Nodes"
+		]
+	},
 	"resources": {
 		"credentialDocumentation": [
 			{

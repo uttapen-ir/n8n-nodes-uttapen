@@ -2,7 +2,18 @@
 	"node": "n8n-nodes-uttapen.uttapenChatModel",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
-	"categories": ["AI"],
+	"categories": [
+		"AI"
+	],
+	"subcategories": {
+		"AI": [
+			"Language Models",
+			"Root Nodes"
+		],
+		"Language Models": [
+			"Chat Models (Recommended)"
+		]
+	},
 	"resources": {
 		"credentialDocumentation": [
 			{
