@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Publish from GitHub Actions with npm provenance (trusted publishing).
+
 ## 0.1.0
 
 - Initial release.

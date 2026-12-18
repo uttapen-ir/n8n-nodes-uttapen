@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-uttapen",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community nodes for Uttapen: an OpenAI-compatible gateway to 400+ AI models with one API key",
 	"license": "MIT",
 	"homepage": "https://uttapen.ir/en",
